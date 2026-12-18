@@ -1,0 +1,3 @@
+PASS · native DAX totals and multi-day ratio blanks {'points': 1080, 'sales': 57495.0, 'orders': 1140.0, 'units': 1140.0, 'events': 12, 'current': 12, 'open': 12, 'high': 4, 'aov': None, 'returns': None, 'quality': None}
+PASS · 1080 daily KPI results across 180 day/region combinations
+PASS · 12 event records and severity/status matrix

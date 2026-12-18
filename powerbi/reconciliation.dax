@@ -1,0 +1,28 @@
+// Run in DAX query view after a Desktop refresh.
+EVALUATE
+ROW(
+    "KPI rows", [Observations],
+    "Sales USD", [Net sales],
+    "Orders", [Orders],
+    "Units", [Units sold],
+    "All events", [Findings],
+    "Current", [Current findings],
+    "Open", [Open findings],
+    "High", [High severity]
+)
+EVALUATE
+SUMMARIZECOLUMNS(
+    DimSeries[segment_key],
+    "Sales USD", [Net sales],
+    "Orders", [Orders],
+    "Units", [Units sold]
+)
+EVALUATE
+SUMMARIZECOLUMNS(
+    DimDate[business_day],
+    DimSeries[segment_key],
+    "AOV", [Avg order],
+    "Return rate", [Return rate],
+    "Quality", [Quality]
+)
+ORDER BY DimDate[business_day] DESC, DimSeries[segment_key] ASC

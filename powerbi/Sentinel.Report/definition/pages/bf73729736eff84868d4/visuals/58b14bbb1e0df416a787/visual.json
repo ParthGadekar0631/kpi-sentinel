@@ -1,0 +1,215 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "58b14bbb1e0df416a787",
+  "position": {
+    "x": 20,
+    "y": 522,
+    "width": 1360,
+    "height": 268,
+    "z": 7,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "anomaly_id"
+                }
+              },
+              "queryRef": "FactAnomaly.anomaly_id",
+              "nativeQueryRef": "anomaly_id",
+              "displayName": "Anomaly Id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "revision_state"
+                }
+              },
+              "queryRef": "FactAnomaly.revision_state",
+              "nativeQueryRef": "revision_state",
+              "displayName": "Revision State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "FactAnomaly.status",
+              "nativeQueryRef": "status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "priority"
+                }
+              },
+              "queryRef": "FactAnomaly.priority",
+              "nativeQueryRef": "priority",
+              "displayName": "Priority"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "direction"
+                }
+              },
+              "queryRef": "FactAnomaly.direction",
+              "nativeQueryRef": "direction",
+              "displayName": "Direction"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "FactAnomaly.method",
+              "nativeQueryRef": "method",
+              "displayName": "Method"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "rule_version"
+                }
+              },
+              "queryRef": "FactAnomaly.rule_version",
+              "nativeQueryRef": "rule_version",
+              "displayName": "Rule Version"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "score"
+                }
+              },
+              "queryRef": "FactAnomaly.score",
+              "nativeQueryRef": "score",
+              "displayName": "Score"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Audit trail   /   Use the anomaly ID in the local API to retrieve the source hash and evidence.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#143453'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

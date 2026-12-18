@@ -1,0 +1,430 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "business_day",
+            "sourceColumn": "business_day",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "mmm dd, yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "PostgreSQL.Database(\"127.0.0.1:55437\", \"sentinel\", [Query=\"with dates as (select (period_start AT TIME ZONE 'America/New_York')::date as d from public.v_current_kpi union select (period_start AT TIME ZONE 'America/New_York')::date as d from public.v_anomaly_register) select generate_series(min(d)::timestamp,max(d)::timestamp,interval '1 day')::date as business_day from dates\"])"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimMetric",
+        "columns": [
+          {
+            "name": "metric_id",
+            "sourceColumn": "metric_id",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "code",
+            "sourceColumn": "code",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "metric_name",
+            "sourceColumn": "metric_name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit",
+            "sourceColumn": "unit",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimMetric",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "PostgreSQL.Database(\"127.0.0.1:55437\", \"sentinel\", [Query=\"select metric_id,code,metric_name,unit from public.v_current_kpi union select metric_id,code,metric_name,unit from public.v_anomaly_register\"])"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimSeries",
+        "columns": [
+          {
+            "name": "series_id",
+            "sourceColumn": "series_id",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "segment_key",
+            "sourceColumn": "segment_key",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimSeries",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "PostgreSQL.Database(\"127.0.0.1:55437\", \"sentinel\", [Query=\"select series_id,segment_key from public.v_current_kpi union select series_id,segment_key from public.v_anomaly_register\"])"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactKPI",
+        "columns": [
+          {
+            "name": "business_day",
+            "sourceColumn": "business_day",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "mmm dd, yyyy",
+            "isHidden": true
+          },
+          {
+            "name": "metric_id",
+            "sourceColumn": "metric_id",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "series_id",
+            "sourceColumn": "series_id",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "observation_id",
+            "sourceColumn": "observation_id",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value",
+            "sourceColumn": "value",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "isHidden": true
+          },
+          {
+            "name": "sample_count",
+            "sourceColumn": "sample_count",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revision",
+            "sourceColumn": "revision",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ingestion_id",
+            "sourceColumn": "ingestion_id",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactKPI",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "PostgreSQL.Database(\"127.0.0.1:55437\", \"sentinel\", [Query=\"select (period_start AT TIME ZONE 'America/New_York')::date as business_day, metric_id, series_id, observation_id,value,sample_count,revision,ingestion_id from public.v_current_kpi\"])"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net sales",
+            "expression": "VAR RegionName = SELECTEDVALUE(DimSeries[segment_key], \"Overall\") RETURN CALCULATE(SUM(FactKPI[value]), DimMetric[code] = \"sales\", DimSeries[segment_key] = RegionName)",
+            "formatString": "$#,0.00"
+          },
+          {
+            "name": "Orders",
+            "expression": "VAR RegionName = SELECTEDVALUE(DimSeries[segment_key], \"Overall\") RETURN CALCULATE(SUM(FactKPI[value]), DimMetric[code] = \"orders\", DimSeries[segment_key] = RegionName)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Units sold",
+            "expression": "VAR RegionName = SELECTEDVALUE(DimSeries[segment_key], \"Overall\") RETURN CALCULATE(SUM(FactKPI[value]), DimMetric[code] = \"units\", DimSeries[segment_key] = RegionName)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg order",
+            "expression": "VAR RegionName = SELECTEDVALUE(DimSeries[segment_key], \"Overall\") RETURN IF(HASONEVALUE(DimDate[business_day]), CALCULATE(SELECTEDVALUE(FactKPI[value]), DimMetric[code] = \"aov\", DimSeries[segment_key] = RegionName))",
+            "formatString": "$#,0.00"
+          },
+          {
+            "name": "Return rate",
+            "expression": "VAR RegionName = SELECTEDVALUE(DimSeries[segment_key], \"Overall\") RETURN IF(HASONEVALUE(DimDate[business_day]), CALCULATE(SELECTEDVALUE(FactKPI[value]), DimMetric[code] = \"returns\", DimSeries[segment_key] = RegionName))",
+            "formatString": "0.00\"%\""
+          },
+          {
+            "name": "Quality",
+            "expression": "VAR RegionName = SELECTEDVALUE(DimSeries[segment_key], \"Overall\") RETURN IF(HASONEVALUE(DimDate[business_day]), CALCULATE(SELECTEDVALUE(FactKPI[value]), DimMetric[code] = \"quality\", DimSeries[segment_key] = RegionName))",
+            "formatString": "0.00\"%\""
+          },
+          {
+            "name": "Observations",
+            "expression": "COUNTROWS(FactKPI)",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "FactAnomaly",
+        "columns": [
+          {
+            "name": "business_day",
+            "sourceColumn": "business_day",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "mmm dd, yyyy",
+            "isHidden": true
+          },
+          {
+            "name": "metric_id",
+            "sourceColumn": "metric_id",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "series_id",
+            "sourceColumn": "series_id",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "anomaly_id",
+            "sourceColumn": "anomaly_id",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "actual",
+            "sourceColumn": "actual",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "expected",
+            "sourceColumn": "expected",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "lower_bound",
+            "sourceColumn": "lower_bound",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "upper_bound",
+            "sourceColumn": "upper_bound",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "change_pct",
+            "sourceColumn": "change_pct",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "direction",
+            "sourceColumn": "direction",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "severity",
+            "sourceColumn": "severity",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "priority",
+            "sourceColumn": "priority",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "sourceColumn": "status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "score",
+            "sourceColumn": "score",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "observation_is_current",
+            "sourceColumn": "observation_is_current",
+            "dataType": "boolean",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revision_state",
+            "sourceColumn": "revision_state",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "method",
+            "sourceColumn": "method",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rule_version",
+            "sourceColumn": "rule_version",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactAnomaly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "PostgreSQL.Database(\"127.0.0.1:55437\", \"sentinel\", [Query=\"select (period_start AT TIME ZONE 'America/New_York')::date as business_day, metric_id, series_id, anomaly_id,actual,expected,lower_bound,upper_bound,change_pct,direction,severity,case severity when 1 then '1 Low' when 2 then '2 Medium' else '3 High' end as priority,status,score,observation_is_current,case when observation_is_current then 'Current' else 'Superseded' end as revision_state,method,rule_version from public.v_anomaly_register\"])"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Findings",
+            "expression": "COALESCE(DISTINCTCOUNT(FactAnomaly[anomaly_id]),0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Current findings",
+            "expression": "CALCULATE([Findings], KEEPFILTERS(FactAnomaly[observation_is_current] = TRUE()))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "High severity",
+            "expression": "CALCULATE([Findings], KEEPFILTERS(FactAnomaly[severity] = 3))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Open findings",
+            "expression": "CALCULATE([Findings], KEEPFILTERS(FactAnomaly[status] = \"open\"))",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "FactKPI_DimDate",
+        "fromTable": "FactKPI",
+        "fromColumn": "business_day",
+        "toTable": "DimDate",
+        "toColumn": "business_day",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "FactKPI_DimMetric",
+        "fromTable": "FactKPI",
+        "fromColumn": "metric_id",
+        "toTable": "DimMetric",
+        "toColumn": "metric_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "FactKPI_DimSeries",
+        "fromTable": "FactKPI",
+        "fromColumn": "series_id",
+        "toTable": "DimSeries",
+        "toColumn": "series_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "FactAnomaly_DimDate",
+        "fromTable": "FactAnomaly",
+        "fromColumn": "business_day",
+        "toTable": "DimDate",
+        "toColumn": "business_day",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "FactAnomaly_DimMetric",
+        "fromTable": "FactAnomaly",
+        "fromColumn": "metric_id",
+        "toTable": "DimMetric",
+        "toColumn": "metric_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "FactAnomaly_DimSeries",
+        "fromTable": "FactAnomaly",
+        "fromColumn": "series_id",
+        "toTable": "DimSeries",
+        "toColumn": "series_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

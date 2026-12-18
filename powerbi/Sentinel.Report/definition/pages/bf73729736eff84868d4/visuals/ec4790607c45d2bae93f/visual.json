@@ -1,0 +1,245 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ec4790607c45d2bae93f",
+  "position": {
+    "x": 20,
+    "y": 226,
+    "width": 1360,
+    "height": 280,
+    "z": 6,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "anomaly_id"
+                }
+              },
+              "queryRef": "FactAnomaly.anomaly_id",
+              "nativeQueryRef": "anomaly_id",
+              "displayName": "Anomaly Id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "business_day"
+                }
+              },
+              "queryRef": "DimDate.business_day",
+              "nativeQueryRef": "business_day",
+              "displayName": "Business Day"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMetric"
+                    }
+                  },
+                  "Property": "metric_name"
+                }
+              },
+              "queryRef": "DimMetric.metric_name",
+              "nativeQueryRef": "metric_name",
+              "displayName": "Metric Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSeries"
+                    }
+                  },
+                  "Property": "segment_key"
+                }
+              },
+              "queryRef": "DimSeries.segment_key",
+              "nativeQueryRef": "segment_key",
+              "displayName": "Segment Key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMetric"
+                    }
+                  },
+                  "Property": "unit"
+                }
+              },
+              "queryRef": "DimMetric.unit",
+              "nativeQueryRef": "unit",
+              "displayName": "Unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "actual"
+                }
+              },
+              "queryRef": "FactAnomaly.actual",
+              "nativeQueryRef": "actual",
+              "displayName": "Actual"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "expected"
+                }
+              },
+              "queryRef": "FactAnomaly.expected",
+              "nativeQueryRef": "expected",
+              "displayName": "Expected"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "lower_bound"
+                }
+              },
+              "queryRef": "FactAnomaly.lower_bound",
+              "nativeQueryRef": "lower_bound",
+              "displayName": "Lower Bound"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "upper_bound"
+                }
+              },
+              "queryRef": "FactAnomaly.upper_bound",
+              "nativeQueryRef": "upper_bound",
+              "displayName": "Upper Bound"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAnomaly"
+                    }
+                  },
+                  "Property": "change_pct"
+                }
+              },
+              "queryRef": "FactAnomaly.change_pct",
+              "nativeQueryRef": "change_pct",
+              "displayName": "Change Pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Measured deviation  /  Change is in percent. Blank means unavailable.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#143453'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

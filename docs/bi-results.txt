@@ -1,0 +1,14 @@
+PASS · visual bindings and canvas geometry 28
+PASS · rows and keys {'DimDate': 60, 'DimMetric': 6, 'DimSeries': 18, 'FactKPI': 1080, 'FactAnomaly': 12}
+PASS · additive totals by region
+East orders 600.00
+East sales 33272.00
+East units 600.00
+Overall orders 1140.00
+Overall sales 57495.00
+Overall units 1140.00
+West orders 540.00
+West sales 24223.00
+West units 540.00
+Findings by severity, review status and observation revision {('1 Low', 'open', 'Current'): 4, ('2 Medium', 'open', 'Current'): 4, ('3 High', 'open', 'Current'): 4}
+SQL and model structure only. Desktop refresh and DAX evaluation are separate checks.
