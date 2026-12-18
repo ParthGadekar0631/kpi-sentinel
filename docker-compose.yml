@@ -1,0 +1,48 @@
+name: sentinel-retail
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_SECRET:?generate .env first}
+      POSTGRES_DB: sentinel
+    ports: ["127.0.0.1:55437:5432"]
+    volumes: ["retail:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d sentinel"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports: ["127.0.0.1:18025:8025","127.0.0.1:11025:1025"]
+  api:
+    image: sentinel-local
+    build: .
+    environment: &runtime
+      DB_HOST: db
+      APP_SECRET: ${APP_SECRET}
+    command: uvicorn kpi_intelligence.api:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:18080:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      mailpit: {condition: service_started}
+    volumes: ["./data/private:/app/data/private"]
+  dashboard:
+    image: sentinel-local
+    command: streamlit run src/kpi_intelligence/dashboard.py --server.address=0.0.0.0 --browser.gatherUsageStats=false
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:18501:8501"]
+    depends_on: [api]
+  scheduler:
+    image: sentinel-local
+    profiles: [scheduled]
+    command: python -m kpi_intelligence.orchestration
+    depends_on: [api]
+    environment:
+      <<: *runtime
+      SCHEDULE_ENABLED: "true"
+    volumes: ["./data/private:/app/data/private"]
+volumes:
+  retail:
+
