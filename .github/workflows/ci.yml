@@ -1,0 +1,31 @@
+name: Local contract
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DB_NAME: sentinel_test
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.8.6"
+      - run: uv python install 3.13 && uv sync --frozen
+      - run: uv run ruff check && uv run ruff format --check
+      - run: uv run python scripts/setup.py && docker compose up -d --wait db mailpit
+      - run: docker compose exec -T db createdb -U postgres sentinel_test
+      - run: uv run alembic upgrade head && uv run pytest -q
+      - run: uv run python scripts/check_pbir.py
+      - name: Reconcile seeded Power BI imports
+        env:
+          DB_NAME: sentinel
+        run: |
+          uv run alembic upgrade head
+          uv run python scripts/seed.py
+          uv run python -m kpi_intelligence.orchestration
+          uv run python scripts/check_bi.py
+      - run: uv export --frozen --no-dev --no-hashes -o requirements.txt && uvx pip-audit -r requirements.txt
+
