@@ -1,0 +1,11 @@
+[project]
+name="kpi-intelligence"
+version="0.1.0"
+requires-python=">=3.13,<3.14"
+dependencies=["sqlalchemy>=2,<2.1","alembic","psycopg[binary]>=3","pydantic>=2","fastapi","uvicorn","python-multipart","openpyxl","defusedxml","pandas","numpy","tzdata","streamlit","plotly","apscheduler<4","httpx","python-dotenv"]
+[dependency-groups]
+dev=["pytest","ruff","playwright"]
+[tool.pytest.ini_options]
+pythonpath=["src"]
+[tool.ruff]
+line-length=100

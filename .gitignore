@@ -1,0 +1,16 @@
+.env
+.venv/
+.local/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+data/private/
+*.egg-info/
+
+*.log
+.playwright-cli/
+powerbi/**/.pbi/
+powerbi/**/*.abf
+*.pbix
+*.pbit
